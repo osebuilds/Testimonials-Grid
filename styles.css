@@ -1,0 +1,163 @@
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+
+body{
+    margin: 0;
+    padding: 1.5rem 1rem;
+    font-family: "Roboto Slab", serif;
+    min-height:100vh;
+    background-image: url(images/backgroundimg.jpg);
+    background-size:cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items:center;
+    flex-wrap: wrap;
+
+}
+
+main{
+    position: relative;
+    display: grid;
+    margin: 0 auto;
+    width: 100%;
+    min-height: 100%;
+    border-radius: 25px;
+    grid-template-columns: 2fr 2fr 2fr 2fr;
+    grid-template-rows: 2fr 2fr;
+    align-items: start;
+    gap: 20px;
+    padding: 20px;
+        grid-template-areas:
+    "first-card first-card second-card third-card"
+    "fourth-card fifth-card fifth-card third-card";
+    
+
+}
+
+img{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+.first-card-name,.second-card-name,.third-card-name,.fourth-card-name,.fifth-card-name{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-direction: row;
+    justify-content: start;
+    position: relative;
+    
+}
+
+.first-card-name h4, .first-card-name p 
+.second-card-name h4, .second-card-name p 
+.third-card-name h4, .third-card-name p 
+.fourth-card-name h4, .fourth-card-name p 
+.fifth-card-name h4, .fifth-card-name p {
+    margin: 0;
+    line-height: 5px;
+    margin-top: 75;
+    font-size: 12px;
+    text-align: center;
+}
+
+span{
+    font-size: 12px;
+}
+p{
+    font-weight: bold;
+    font-size: large;
+}
+
+
+.first-card,
+.second-card,
+.third-card,
+.fourth-card,
+.fifth-card{
+    color: white;
+    padding: 15px;
+    margin: 0 auto;
+    font-size: 15px;
+    align-self: center;
+    border-radius: 20px;
+    transition: all .1s ease;
+    cursor: pointer;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.322), -2px -3px 3px rgba(0, 0, 0, 0.089);
+}
+.first-card:hover,
+.second-card:hover,
+.third-card:hover,
+.fourth-card:hover,
+.fifth-card:hover{
+
+    transform: scale(1.05);
+    
+}
+
+
+.first-card{
+    grid-area: first-card;
+    background-color: rgba(46, 39, 109, 0.87);
+    margin-right: 10px;
+    
+    
+}
+
+.second-card{
+    grid-area: second-card;
+    background-color: rgba(35, 42, 61, 0.603);
+    z-index: 1;
+}
+
+.third-card{
+    grid-area: third-card;
+    background-color: rgb(175, 80, 36);
+    
+}
+    
+
+.fourth-card{
+    grid-area: fourth-card;
+    background-color: rgb(107, 82, 82);
+    margin-right: 10px;
+}
+
+.fifth-card{
+    grid-area: fifth-card;
+    background-color: rgb(139, 129, 110);
+    margin-right: 10px;
+    
+}
+
+
+@media (max-width: 1200px) {
+    main {
+    grid-template-columns: auto;
+    grid-template-areas:
+    "first-card first-card"
+    "second-card second-card"
+    "third-card third-card"
+    "fourth-card fourth-card"
+    "fifth-card fifth-card";
+}
+} 
+
+@media (max-width: 700px)
+{
+main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+"first-card"  "third-card" "second-card""fourth-card" "fifth-card";
+    }
+}
+
